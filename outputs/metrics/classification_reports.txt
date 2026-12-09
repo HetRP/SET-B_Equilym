@@ -1,0 +1,64 @@
+=== Dummy (most_frequent) ===
+              precision    recall  f1-score   support
+
+     class_0      0.000     0.000     0.000        12
+     class_1      0.389     1.000     0.560        14
+     class_2      0.000     0.000     0.000        10
+
+    accuracy                          0.389        36
+   macro avg      0.130     0.333     0.187        36
+weighted avg      0.151     0.389     0.218        36
+
+Confusion matrix (rows=true ['class_0', 'class_1', 'class_2'], cols=pred):
+[[ 0 12  0]
+ [ 0 14  0]
+ [ 0 10  0]]
+
+=== Logistic Regression (scaled) ===
+              precision    recall  f1-score   support
+
+     class_0      1.000     1.000     1.000        12
+     class_1      0.933     1.000     0.966        14
+     class_2      1.000     0.900     0.947        10
+
+    accuracy                          0.972        36
+   macro avg      0.978     0.967     0.971        36
+weighted avg      0.974     0.972     0.972        36
+
+Confusion matrix (rows=true ['class_0', 'class_1', 'class_2'], cols=pred):
+[[12  0  0]
+ [ 0 14  0]
+ [ 0  1  9]]
+
+=== KNN k=15 (scaled) ===
+              precision    recall  f1-score   support
+
+     class_0      1.000     1.000     1.000        12
+     class_1      1.000     1.000     1.000        14
+     class_2      1.000     1.000     1.000        10
+
+    accuracy                          1.000        36
+   macro avg      1.000     1.000     1.000        36
+weighted avg      1.000     1.000     1.000        36
+
+Confusion matrix (rows=true ['class_0', 'class_1', 'class_2'], cols=pred):
+[[12  0  0]
+ [ 0 14  0]
+ [ 0  0 10]]
+
+=== KNN k=1 (UNSCALED) ===
+              precision    recall  f1-score   support
+
+     class_0      0.923     1.000     0.960        12
+     class_1      0.750     0.643     0.692        14
+     class_2      0.636     0.700     0.667        10
+
+    accuracy                          0.778        36
+   macro avg      0.770     0.781     0.773        36
+weighted avg      0.776     0.778     0.774        36
+
+Confusion matrix (rows=true ['class_0', 'class_1', 'class_2'], cols=pred):
+[[12  0  0]
+ [ 1  9  4]
+ [ 0  3  7]]
+

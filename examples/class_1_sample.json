@@ -1,0 +1,19 @@
+{
+  "dataset_index": 121,
+  "true_cultivar": "class_1",
+  "features": {
+    "alcohol": 11.56,
+    "malic_acid": 2.05,
+    "ash": 3.23,
+    "alcalinity_of_ash": 28.5,
+    "magnesium": 119.0,
+    "total_phenols": 3.18,
+    "flavanoids": 5.08,
+    "nonflavanoid_phenols": 0.47,
+    "proanthocyanins": 1.87,
+    "color_intensity": 6.0,
+    "hue": 0.93,
+    "od280/od315_of_diluted_wines": 3.69,
+    "proline": 465.0
+  }
+}

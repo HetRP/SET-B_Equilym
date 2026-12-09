@@ -1,0 +1,11 @@
+feature_a,feature_b,r
+total_phenols,flavanoids,0.8645635000951147
+flavanoids,od280/od315_of_diluted_wines,0.787193901866951
+total_phenols,od280/od315_of_diluted_wines,0.6999493647911861
+flavanoids,proanthocyanins,0.6526917686075153
+alcohol,proline,0.6437200371782134
+total_phenols,proanthocyanins,0.6124130837800363
+hue,od280/od315_of_diluted_wines,0.5654682931826589
+malic_acid,hue,-0.5612956886649447
+alcohol,color_intensity,0.546364195083705
+flavanoids,hue,0.5434785664899897

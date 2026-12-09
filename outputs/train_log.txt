@@ -1,0 +1,217 @@
+﻿
+==============================================================================
+TASK 1 | Exploratory data analysis
+==============================================================================
+Dataset shape: 178 rows x 13 features (+ target)
+Target names : ['class_0', 'class_1', 'class_2']
+
+First 10 rows:
+   alcohol  malic_acid   ash  alcalinity_of_ash  magnesium  total_phenols  flavanoids  nonflavanoid_phenols  proanthocyanins  color_intensity   hue  od280/od315_of_diluted_wines  proline  target
+0    14.23        1.71  2.43               15.6      127.0           2.80        3.06                  0.28             2.29             5.64  1.04                          3.92   1065.0       0
+1    13.20        1.78  2.14               11.2      100.0           2.65        2.76                  0.26             1.28             4.38  1.05                          3.40   1050.0       0
+2    13.16        2.36  2.67               18.6      101.0           2.80        3.24                  0.30             2.81             5.68  1.03                          3.17   1185.0       0
+3    14.37        1.95  2.50               16.8      113.0           3.85        3.49                  0.24             2.18             7.80  0.86                          3.45   1480.0       0
+4    13.24        2.59  2.87               21.0      118.0           2.80        2.69                  0.39             1.82             4.32  1.04                          2.93    735.0       0
+5    14.20        1.76  2.45               15.2      112.0           3.27        3.39                  0.34             1.97             6.75  1.05                          2.85   1450.0       0
+6    14.39        1.87  2.45               14.6       96.0           2.50        2.52                  0.30             1.98             5.25  1.02                          3.58   1290.0       0
+7    14.06        2.15  2.61               17.6      121.0           2.60        2.51                  0.31             1.25             5.05  1.06                          3.58   1295.0       0
+8    14.83        1.64  2.17               14.0       97.0           2.80        2.98                  0.29             1.98             5.20  1.08                          2.85   1045.0       0
+9    13.86        1.35  2.27               16.0       98.0           2.98        3.15                  0.22             1.85             7.22  1.01                          3.55   1045.0       0
+
+Missing values (total): 0
+Duplicate rows (incl. target): 0
+Duplicate feature vectors   : 0
+
+Cultivar balance:
+  class  count  share_%
+class_0     59     33.1
+class_1     71     39.9
+class_2     48     27.0
+
+Feature scales (min / max / std):
+                                 min      max      std
+alcohol                        11.03    14.83    0.812
+malic_acid                      0.74     5.80    1.117
+ash                             1.36     3.23    0.274
+alcalinity_of_ash              10.60    30.00    3.340
+magnesium                      70.00   162.00   14.282
+total_phenols                   0.98     3.88    0.626
+flavanoids                      0.34     5.08    0.999
+nonflavanoid_phenols            0.13     0.66    0.124
+proanthocyanins                 0.41     3.58    0.572
+color_intensity                 1.28    13.00    2.318
+hue                             0.48     1.71    0.229
+od280/od315_of_diluted_wines    1.27     4.00    0.710
+proline                       278.00  1680.00  314.907
+
+Features ranked by ANOVA F (higher = better class separation):
+                     feature  anova_F  p_value
+                  flavanoids 233.9259      0.0
+                     proline 207.9204      0.0
+od280/od315_of_diluted_wines 189.9723      0.0
+                     alcohol 135.0776      0.0
+             color_intensity 120.6640      0.0
+                         hue 101.3168      0.0
+               total_phenols  93.7330      0.0
+                  malic_acid  36.9434      0.0
+           alcalinity_of_ash  35.7716      0.0
+             proanthocyanins  30.2714      0.0
+        nonflavanoid_phenols  27.5754      0.0
+                         ash  13.3129      0.0
+                   magnesium  12.4296      0.0
+
+Strongest feature correlations:
+    feature_a                    feature_b     r
+total_phenols                   flavanoids 0.865
+   flavanoids od280/od315_of_diluted_wines 0.787
+total_phenols od280/od315_of_diluted_wines 0.700
+   flavanoids              proanthocyanins 0.653
+      alcohol                      proline 0.644
+total_phenols              proanthocyanins 0.612
+
+==============================================================================
+TASK 2 | Stratified 80/20 split
+==============================================================================
+train = 142 rows, test = 36 rows
+         train  test
+class_0     47    12
+class_1     57    14
+class_2     38    10
+Check passed: StandardScaler mean_ equals the TRAINING-set mean (not the full-data mean).
+
+==============================================================================
+TASK 3 | 5-fold stratified CV on the training set
+==============================================================================
+                       model  cv_accuracy_mean  cv_accuracy_std  cv_f1_macro_mean  cv_f1_macro_std
+       Dummy (most_frequent)            0.4012           0.0115            0.1909           0.0039
+Logistic Regression (scaled)            0.9791           0.0310            0.9796           0.0305
+            KNN k=1 (scaled)            0.9227           0.0375            0.9243           0.0401
+            KNN k=3 (scaled)            0.9369           0.0284            0.9387           0.0299
+            KNN k=5 (scaled)            0.9507           0.0394            0.9512           0.0408
+            KNN k=7 (scaled)            0.9579           0.0453            0.9579           0.0463
+            KNN k=9 (scaled)            0.9507           0.0394            0.9512           0.0408
+           KNN k=11 (scaled)            0.9579           0.0453            0.9579           0.0463
+           KNN k=15 (scaled)            0.9579           0.0376            0.9587           0.0392
+           KNN k=21 (scaled)            0.9579           0.0453            0.9579           0.0463
+          KNN k=1 (UNSCALED)            0.7542           0.0758            0.7470           0.0722
+          KNN k=3 (UNSCALED)            0.6978           0.0689            0.6821           0.0659
+          KNN k=5 (UNSCALED)            0.7047           0.0432            0.6850           0.0384
+          KNN k=7 (UNSCALED)            0.6970           0.0329            0.6740           0.0332
+          KNN k=9 (UNSCALED)            0.6973           0.0626            0.6838           0.0581
+         KNN k=11 (UNSCALED)            0.7044           0.0519            0.6931           0.0497
+         KNN k=15 (UNSCALED)            0.7113           0.0456            0.6935           0.0590
+         KNN k=21 (UNSCALED)            0.7042           0.0689            0.6928           0.0722
+
+Best scaled KNN by CV macro F1  : k=15
+Best UNSCALED KNN by CV macro F1: k=1
+
+==============================================================================
+TASK 4 | Held-out test evaluation (used once, after CV)
+==============================================================================
+
+--- Dummy (most_frequent) ---
+accuracy = 0.3889  (Wilson 95% CI [0.248, 0.551])
+macro F1 = 0.1867  (bootstrap 95% CI [0.121, 0.238])
+              precision    recall  f1-score   support
+
+     class_0      0.000     0.000     0.000        12
+     class_1      0.389     1.000     0.560        14
+     class_2      0.000     0.000     0.000        10
+
+    accuracy                          0.389        36
+   macro avg      0.130     0.333     0.187        36
+weighted avg      0.151     0.389     0.218        36
+
+Confusion matrix (rows = true, cols = predicted):
+              pred class_0  pred class_1  pred class_2
+true class_0             0            12             0
+true class_1             0            14             0
+true class_2             0            10             0
+
+--- Logistic Regression (scaled) ---
+accuracy = 0.9722  (Wilson 95% CI [0.858, 0.995])
+macro F1 = 0.9710  (bootstrap 95% CI [0.892, 1.000])
+              precision    recall  f1-score   support
+
+     class_0      1.000     1.000     1.000        12
+     class_1      0.933     1.000     0.966        14
+     class_2      1.000     0.900     0.947        10
+
+    accuracy                          0.972        36
+   macro avg      0.978     0.967     0.971        36
+weighted avg      0.974     0.972     0.972        36
+
+Confusion matrix (rows = true, cols = predicted):
+              pred class_0  pred class_1  pred class_2
+true class_0            12             0             0
+true class_1             0            14             0
+true class_2             0             1             9
+
+--- KNN k=15 (scaled) ---
+accuracy = 1.0000  (Wilson 95% CI [0.904, 1.000])
+macro F1 = 1.0000  (bootstrap 95% CI [1.000, 1.000])
+              precision    recall  f1-score   support
+
+     class_0      1.000     1.000     1.000        12
+     class_1      1.000     1.000     1.000        14
+     class_2      1.000     1.000     1.000        10
+
+    accuracy                          1.000        36
+   macro avg      1.000     1.000     1.000        36
+weighted avg      1.000     1.000     1.000        36
+
+Confusion matrix (rows = true, cols = predicted):
+              pred class_0  pred class_1  pred class_2
+true class_0            12             0             0
+true class_1             0            14             0
+true class_2             0             0            10
+
+--- KNN k=1 (UNSCALED) ---
+accuracy = 0.7778  (Wilson 95% CI [0.619, 0.883])
+macro F1 = 0.7730  (bootstrap 95% CI [0.620, 0.898])
+              precision    recall  f1-score   support
+
+     class_0      0.923     1.000     0.960        12
+     class_1      0.750     0.643     0.692        14
+     class_2      0.636     0.700     0.667        10
+
+    accuracy                          0.778        36
+   macro avg      0.770     0.781     0.773        36
+weighted avg      0.776     0.778     0.774        36
+
+Confusion matrix (rows = true, cols = predicted):
+              pred class_0  pred class_1  pred class_2
+true class_0            12             0             0
+true class_1             1             9             4
+true class_2             0             3             7
+
+SELECTED MODEL: Logistic Regression (scaled)  (CV macro F1 0.9796, test macro F1 0.9710)
+
+==============================================================================
+SPECIAL QUESTION | colour_intensity on a very different scale
+==============================================================================
+                             scenario                       data                                   pipeline  cv_f1_macro_mean  test_accuracy  test_f1_macro  predictions_changed predicted_class_counts
+A: consistent units in train and test             original units                           KNN k=1 UNSCALED            0.7470         0.7778         0.7730                  NaN                    NaN
+A: consistent units in train and test             original units                  KNN k=15 + StandardScaler            0.9587         1.0000         1.0000                  NaN                    NaN
+A: consistent units in train and test             original units                    LogReg + StandardScaler            0.9796         0.9722         0.9710                  NaN                    NaN
+A: consistent units in train and test      color_intensity x1000                           KNN k=1 UNSCALED            0.9122         0.8333         0.8355                  NaN                    NaN
+A: consistent units in train and test      color_intensity x1000                  KNN k=15 + StandardScaler            0.9587         1.0000         1.0000                  NaN                    NaN
+A: consistent units in train and test      color_intensity x1000                    LogReg + StandardScaler            0.9796         0.9722         0.9710                  NaN                    NaN
+   B: unit mismatch only at inference  test color_intensity x0.1 saved model (Logistic Regression (scaled))               NaN         0.8333         0.8156                  5.0            [11, 20, 5]
+   B: unit mismatch only at inference   test color_intensity x10 saved model (Logistic Regression (scaled))               NaN         0.2778         0.1449                 27.0             [0, 0, 36]
+   B: unit mismatch only at inference test color_intensity x1000 saved model (Logistic Regression (scaled))               NaN         0.2778         0.1449                 27.0             [0, 0, 36]
+
+Share of total variance per feature (what unscaled Euclidean distance 'sees'):
+                   share_of_raw_variance_%  share_if_color_x1000_%
+proline                              99.73                    1.64
+magnesium                             0.24                    0.00
+alcalinity_of_ash                     0.01                    0.00
+color_intensity                       0.01                   98.36
+alcohol                               0.00                    0.00
+
+==============================================================================
+TASK 5 | Serialize the selected inference pipeline
+==============================================================================
+Saved model\model.joblib and model\model_metadata.json; reload check passed.
+
+Done. Figures in outputs/figures, metrics in outputs/metrics.

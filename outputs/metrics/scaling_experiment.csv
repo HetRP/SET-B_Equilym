@@ -1,0 +1,10 @@
+scenario,data,pipeline,cv_f1_macro_mean,test_accuracy,test_f1_macro,predictions_changed,predicted_class_counts
+A: consistent units in train and test,original units,KNN k=1 UNSCALED,0.7469569868667998,0.7777777777777778,0.772991452991453,,
+A: consistent units in train and test,original units,KNN k=15 + StandardScaler,0.9586613592805543,1.0,1.0,,
+A: consistent units in train and test,original units,LogReg + StandardScaler,0.9796369712159185,0.9722222222222222,0.9709618874773139,,
+A: consistent units in train and test,color_intensity x1000,KNN k=1 UNSCALED,0.9121871816382517,0.8333333333333334,0.8355072463768116,,
+A: consistent units in train and test,color_intensity x1000,KNN k=15 + StandardScaler,0.9586613592805543,1.0,1.0,,
+A: consistent units in train and test,color_intensity x1000,LogReg + StandardScaler,0.9796369712159185,0.9722222222222222,0.9709618874773139,,
+B: unit mismatch only at inference,test color_intensity x0.1,saved model (Logistic Regression (scaled)),,0.8333333333333334,0.8155726058539358,5.0,"[11, 20, 5]"
+B: unit mismatch only at inference,test color_intensity x10,saved model (Logistic Regression (scaled)),,0.2777777777777778,0.14492753623188406,27.0,"[0, 0, 36]"
+B: unit mismatch only at inference,test color_intensity x1000,saved model (Logistic Regression (scaled)),,0.2777777777777778,0.14492753623188406,27.0,"[0, 0, 36]"
